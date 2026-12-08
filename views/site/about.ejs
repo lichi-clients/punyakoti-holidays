@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'About Us', kicker: s.slogan, lead: s.about_title }) %>
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <div class="kicker">Our story</div>
+      <h2>Mysuru travel, done with care</h2>
+      <div class="prose"><% lines(s.about_text).forEach(p => { %><p><%= p %></p><% }) %></div>
+      <div class="facts compact">
+        <div><%- icon('bus') %><small>Our fleet</small><b><%= vehicles.length %> vehicle type<%= vehicles.length === 1 ? '' : 's' %></b></div>
+        <div><%- icon('pin') %><small>Based in</small><b>Mysuru</b></div>
+        <% if (s.google_rating) { %><div><%- icon('star') %><small>Google rating</small><b><%= s.google_rating %> ★</b></div><% } else { %><div><%- icon('compass') %><small>Specialists in</small><b>Mysuru tours</b></div><% } %>
+      </div>
+    </div>
+    <div class="about-photos reveal">
+      <figure class="a1"><img src="/media/photos/group-forest.jpg" alt="A group of friends on a Punyakoti Holidays trip" loading="lazy"></figure>
+      <figure class="a2"><img src="/media/photos/traveller.jpg" alt="Punyakoti tempo traveller" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+<section class="section sky">
+  <div class="container">
+    <div class="section-head center"><div><div class="kicker">Why travel with us</div><h2>What our travellers count on</h2></div></div>
+    <div class="why-grid">
+      <div><span class="wi"><%- icon('bus') %></span><b>Our own vehicles</b><small>No middlemen — the coach, traveller and cars are ours, so we answer for every trip.</small></div>
+      <div><span class="wi"><%- icon('user') %></span><b>Drivers you'll remember</b><small>Punctual, cooperative and professional — our reviews say it best.</small></div>
+      <div><span class="wi"><%- icon('map') %></span><b>Local know-how</b><small>The right order, timings and stops to see more of Mysuru.</small></div>
+      <div><span class="wi"><%- icon('heart') %></span><b>Family feeling</b><small>Elders, kids, big groups — we make the day easy for everyone.</small></div>
+    </div>
+  </div>
+</section>
+<% if (reviews.length) { %>
+<section class="section"><div class="container">
+  <div class="section-head"><div><div class="kicker">Reviews</div><h2>In our travellers' words</h2></div></div>
+  <%- include('../partials/reviews', { list: reviews }) %>
+</div></section>
+<% } %>
+<section class="cta-band">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="container cta-inner">
+    <div><h2>Come travel with us</h2><p>Visit our office in Sriramapura, or plan your trip on a call.</p></div>
+    <div class="actions"><a href="/book#form" class="btn btn-forest">Plan my trip</a><a href="<%= mapsUrl %>" target="_blank" rel="noopener" class="btn btn-white"><%- icon('pin') %> Directions</a></div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

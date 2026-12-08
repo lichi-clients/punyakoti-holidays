@@ -1,0 +1,9 @@
+<article class="pcard reveal" id="<%= p.slug %>" data-cat="<%= p.category %>">
+  <% if (p.image) { %><div class="pimg"><img src="<%= p.image %>" alt="<%= p.name %>" loading="lazy"></div><% } %>
+  <div class="pbody">
+    <div class="ptop"><span class="pnum"><%= String(n).padStart(2, '0') %></span><span class="cat cat-<%= String(p.category || '').toLowerCase() %>"><%= p.category %></span></div>
+    <h3><%= p.name %></h3>
+    <div class="pmeta"><% if (p.distance) { %><span><%- icon('pin') %> <%= p.distance %></span><% } %><% if (p.time_needed) { %><span><%- icon('clock') %> <%= p.time_needed %></span><% } %></div>
+    <% if (full) { %><p><%= p.description %></p><% if (p.tip) { %><p class="tip"><b>Tip:</b> <%= p.tip %></p><% } %><% } %>
+  </div>
+</article>

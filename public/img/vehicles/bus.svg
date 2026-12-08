@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220"><ellipse cx="200" cy="186" rx="192" ry="10" fill="#1f4f47" opacity=".16"/>
+<path d="M8 156 L8 36 Q8 22 22 22 L362 22 Q384 22 388 44 L392 100 L392 156 Q392 166 382 166 L18 166 Q8 166 8 156Z" fill="#9c2442" stroke="#1f4f47" stroke-width="3"/>
+<g fill="#1f4f47"><rect x="20" y="36" width="50" height="46" rx="4"/><rect x="76" y="36" width="50" height="46" rx="4"/><rect x="132" y="36" width="50" height="46" rx="4"/><rect x="188" y="36" width="50" height="46" rx="4"/><rect x="244" y="36" width="50" height="46" rx="4"/><path d="M332 36 L366 36 Q376 36 378 46 L384 100 L332 100Z"/></g>
+<g fill="#fff" opacity=".18"><rect x="26" y="40" width="10" height="38"/><rect x="82" y="40" width="10" height="38"/><rect x="138" y="40" width="10" height="38"/><rect x="194" y="40" width="10" height="38"/><rect x="250" y="40" width="10" height="38"/></g>
+<rect x="302" y="36" width="24" height="120" rx="3" fill="#1f4f47" opacity=".55"/>
+<path d="M8 120 Q120 92 220 112 T392 104 L392 118 Q300 120 220 126 T8 136Z" fill="#e0a526"/>
+<text x="195" y="156" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" letter-spacing="3" fill="#ffffff">PRASAD</text>
+<rect x="374" y="134" width="16" height="10" rx="3" fill="#ffd84d"/>
+<g transform="translate(74 166)"><circle r="27" fill="#16181d"/><circle r="15" fill="#c9d0db"/><circle r="6" fill="#7b8494"/></g><g transform="translate(316 166)"><circle r="27" fill="#16181d"/><circle r="15" fill="#c9d0db"/><circle r="6" fill="#7b8494"/></g></svg>

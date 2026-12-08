@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Gallery', kicker: 'Moments from our trips', lead: 'Our vehicles and the happy travellers who explore Mysuru and beyond with us.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (photos.length) { %>
+    <div class="masonry">
+      <% photos.forEach(g => { %>
+      <a href="<%= g.image %>" class="reveal" data-lightbox="<%= g.image %>" data-group="gal" data-alt="<%= g.caption %>"><img src="<%= g.image %>" alt="<%= g.caption || 'Punyakoti Holidays trip photo' %>" loading="lazy"><% if (g.caption) { %><span><%= g.caption %></span><% } %></a>
+      <% }) %>
+    </div>
+    <% } else { %><p class="empty">Photos coming soon.</p><% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

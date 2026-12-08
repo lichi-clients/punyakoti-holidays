@@ -1,0 +1,12 @@
+<article class="vcard reveal">
+  <a href="/fleet/<%= v.slug %>" class="vimg<%= isSvg(v.image) || !v.image ? ' illus' : '' %>"><img src="<%= v.image || '/img/vehicles/suv.svg' %>" alt="<%= v.name %>" loading="lazy"><% if (v.type) { %><span class="chip-on"><%= v.type %></span><% } %></a>
+  <div class="vbody">
+    <h3><a href="/fleet/<%= v.slug %>"><%= v.name %></a></h3>
+    <div class="specs"><span><%- icon('seat') %> <%= v.seats || '—' %></span><span><%- icon('snow') %> <%= v.ac %></span></div>
+    <% if (v.ideal_for) { %><p class="ideal"><%= v.ideal_for %></p><% } %>
+    <div class="vfoot">
+      <div class="rate"><% if (v.rate_km) { %><b><%= v.rate_km %></b><% } else { %><b>Call for fare</b><% } %><% if (v.rate_day) { %><small><%= v.rate_day %></small><% } %></div>
+      <a href="/book?vehicle=<%= v.slug %>#form" class="btn btn-sm btn-forest">Get quote</a>
+    </div>
+  </div>
+</article>

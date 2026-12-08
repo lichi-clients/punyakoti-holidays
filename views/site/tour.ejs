@@ -1,0 +1,52 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<% const pl = lines(t.places), it = lines(t.itinerary).map(step); %>
+<%- include('../partials/page-hero', { heading: t.title, crumbs: [['Tour Packages', '/tours']], kicker: t.badge || 'Tour from Mysuru', lead: t.summary }) %>
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-main">
+      <% if (t.image) { %><figure class="detail-photo"><img src="<%= t.image %>" alt="<%= t.title %>"></figure><% } %>
+      <div class="facts">
+        <div><%- icon('clock') %><small>Duration</small><b><%= t.duration || 'Flexible' %></b></div>
+        <div><%- icon('road') %><small>Distance</small><b><%= t.distance || 'On request' %></b></div>
+        <div><%- icon('pin') %><small>Starts from</small><b>Mysuru</b></div>
+        <% if (t.best_for) { %><div><%- icon('users') %><small>Best for</small><b><%= t.best_for %></b></div><% } %>
+      </div>
+      <% if (it.length) { %>
+      <h2 class="h-sub">Trip plan</h2>
+      <ol class="timeline">
+        <% it.forEach(x => { %><li><% if (x.when) { %><span class="when"><%= x.when %></span><% } %><p><%= x.what %></p></li><% }) %>
+      </ol>
+      <% } %>
+      <% if (pl.length) { %>
+      <h2 class="h-sub">Places covered</h2>
+      <ul class="place-chips"><% pl.forEach(p => { %><li><%- icon('pin') %> <%= p %></li><% }) %></ul>
+      <% } %>
+      <% if (t.description) { %><h2 class="h-sub">Good to know</h2><div class="prose"><% lines(t.description).forEach(p => { %><p><%= p %></p><% }) %></div><% } %>
+      <h2 class="h-sub">Choose your vehicle</h2>
+      <div class="veh-pick">
+        <% vehicles.forEach(v => { %>
+        <a href="/book?tour=<%= t.slug %>&vehicle=<%= v.slug %>#form" class="vp"><img src="<%= v.image || '/img/vehicles/suv.svg' %>" alt="" loading="lazy" class="<%= isSvg(v.image) ? 'illus' : '' %>"><span><b><%= v.name %></b><small><%= v.seats %></small></span></a>
+        <% }) %>
+      </div>
+      <p class="note">Distances and timings are approximate and can change with traffic, weather and opening days. Entry tickets, food and stay are not included unless agreed.</p>
+    </div>
+    <aside class="side-card">
+      <div class="price"><small>Price</small><b><%= t.price || 'Get a quote' %></b><span>Depends on the vehicle and group size</span></div>
+      <a href="/book?tour=<%= t.slug %>#form" class="btn btn-sun block">Book this tour</a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I am interested in the "' + t.title + '" tour.') %>" target="_blank" rel="noopener" class="btn btn-wa block"><%- icon('whatsapp') %> Ask on WhatsApp</a>
+      <a href="tel:<%= tel(s.phone) %>" class="btn btn-line block"><%- icon('phone') %> <%= s.phone %></a>
+      <ul class="mini-checks"><li>Pickup from your hotel or home</li><li>Change the plan as you like</li><li>No payment needed to enquire</li></ul>
+    </aside>
+  </div>
+</section>
+<% if (more.length) { %>
+<section class="section tint"><div class="container">
+  <div class="section-head"><div><div class="kicker">More trips</div><h2>You may also like</h2></div><a href="/tours" class="link">All tours <%- icon('arrow') %></a></div>
+  <div class="tgrid"><% more.forEach(x => { %><%- include('../partials/tour-card', { t: x }) %><% }) %></div>
+</div></section>
+<% } %>
+<script type="application/ld+json"><%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.title, description: t.summary,
+  touristType: t.best_for || undefined, itinerary: pl.length ? { '@type': 'ItemList', itemListElement: pl.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p })) } : undefined,
+  provider: { '@type': 'TravelAgency', name: s.business_name, telephone: s.phone } }).replace(/</g, '\\u003c') %></script>
+<%- include('../partials/footer') %>

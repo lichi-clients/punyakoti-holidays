@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Tour Packages', kicker: 'Trips from Mysuru', lead: 'Ready-made day trips and short holidays starting from Mysuru. Every tour can be changed to suit you — add a place, skip one, or travel at your own pace.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (tours.length) { %><div class="tgrid"><% tours.forEach(t => { %><%- include('../partials/tour-card', { t }) %><% }) %></div>
+    <% } else { %><p class="empty">Tour packages are coming soon. Call or WhatsApp us to plan your trip.</p><% } %>
+    <div class="custom-trip reveal">
+      <span class="ci"><%- icon('route') %></span>
+      <div><h3>Want something different?</h3><p>Tell us the places you'd like to see and how many are travelling — we'll plan a custom route and suggest the right vehicle.</p></div>
+      <a href="/book?trip=Tour%20package#form" class="btn btn-forest">Plan a custom trip</a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

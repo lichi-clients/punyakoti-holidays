@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: form.kind === 'enquiry' ? 'Contact Us' : 'Book a Trip', kicker: 'We reply quickly', lead: 'Share your plan and we will call you back with the right vehicle and a clear fare. Prefer to talk? Call or WhatsApp us.' }) %>
+<section class="section">
+  <div class="container contact-grid">
+    <div class="cinfo">
+      <div class="kicker">Talk to us</div>
+      <h2>Quick bookings by phone &amp; WhatsApp</h2>
+      <a class="item" href="tel:<%= tel(s.phone) %>"><span class="ic"><%- icon('phone') %></span><div><h4>Call</h4><p><%= s.phone %><% if (s.phone2) { %><br><%= s.phone2 %><% } %></p></div></a>
+      <a class="item" href="<%= wa('Hi ' + s.business_name + ', I would like to plan a trip.') %>" target="_blank" rel="noopener"><span class="ic wa"><%- icon('whatsapp') %></span><div><h4>WhatsApp</h4><p>Send your trip details for a quick quote</p></div></a>
+      <a class="item" href="<%= mapsUrl %>" target="_blank" rel="noopener"><span class="ic"><%- icon('pin') %></span><div><h4>Office</h4><p><%= s.address %></p></div></a>
+      <% if (s.email) { %><a class="item" href="mailto:<%= s.email %>"><span class="ic"><%- icon('mail') %></span><div><h4>Email</h4><p><%= s.email %></p></div></a><% } %>
+      <% if (lines(s.hours).length) { %><div class="item"><span class="ic"><%- icon('clock') %></span><div><h4>Hours</h4><% lines(s.hours).forEach(h => { %><p><%= h %></p><% }) %></div></div><% } %>
+    </div>
+
+    <div class="form-card" id="form">
+      <% if (sent && sent !== '0') { %>
+        <div class="alert ok"><b>Thank you! Your request #<%= sent %> has been received.</b><br>We'll call you shortly with the plan and fare. For a faster reply,
+          <a href="<%= wa('Hi! I just sent trip request #' + sent + ' on your website.') %>" target="_blank" rel="noopener">message us on WhatsApp</a>.</div>
+      <% } else if (sent === '0') { %><div class="alert ok"><b>Thank you!</b> We'll be in touch shortly.</div><% } %>
+      <% if (error) { %><div class="alert err" role="alert"><%= error %></div><% } %>
+      <form method="post" action="/book" novalidate class="bform">
+        <div class="seg" role="radiogroup" aria-label="Request type">
+          <label><input type="radio" name="kind" value="booking" <%= form.kind !== 'enquiry' ? 'checked' : '' %>><span>Plan a trip</span></label>
+          <label><input type="radio" name="kind" value="enquiry" <%= form.kind === 'enquiry' ? 'checked' : '' %>><span>General enquiry</span></label>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-grid">
+          <fieldset class="trip-only full" <%= form.kind === 'enquiry' ? 'hidden' : '' %>>
+            <legend class="sr">Trip details</legend>
+            <div class="form-grid">
+              <div><label for="f-trip">Type of trip</label>
+                <select id="f-trip" name="trip_type"><option value="">Select</option><% TRIP_TYPES.forEach(t => { %><option <%= form.trip_type === t ? 'selected' : '' %>><%= t %></option><% }) %></select></div>
+              <div><label for="f-tour">Tour package</label>
+                <select id="f-tour" name="tour_pref"><option value="">None / custom plan</option><% tours.forEach(t => { %><option <%= form.tour_pref === t.title ? 'selected' : '' %>><%= t.title %></option><% }) %>
+                  <% if (form.tour_pref && !tours.some(t => t.title === form.tour_pref)) { %><option selected><%= form.tour_pref %></option><% } %></select></div>
+              <div><label for="f-pick">Pickup point</label><input id="f-pick" name="pickup" maxlength="160" value="<%= form.pickup || '' %>" placeholder="Hotel, area or station in Mysuru"></div>
+              <div><label for="f-drop">Destination (if any)</label><input id="f-drop" name="drop_loc" maxlength="160" value="<%= form.drop_loc || '' %>" placeholder="e.g. Coorg, Bengaluru Airport"></div>
+              <div><label for="f-date">Travel date *</label><input id="f-date" name="travel_date" type="date" min="<%= today %>" value="<%= form.travel_date || '' %>"></div>
+              <div><label for="f-time">Pickup time</label><input id="f-time" name="travel_time" type="time" value="<%= form.travel_time || '' %>"></div>
+              <div id="ret-row" data-multi="<%= MULTI_DAY.join('|') %>" <%= MULTI_DAY.includes(form.trip_type) ? '' : 'hidden' %>><label for="f-ret">Return / last day</label><input id="f-ret" name="return_date" type="date" min="<%= today %>" value="<%= form.return_date || '' %>"></div>
+              <div><label for="f-pax">Number of travellers</label><input id="f-pax" name="passengers" type="number" min="1" max="999" inputmode="numeric" value="<%= form.passengers || '' %>"></div>
+              <div class="full"><label for="f-veh">Preferred vehicle</label>
+                <select id="f-veh" name="vehicle_pref"><option value="">Not sure — suggest one</option><% vehicles.forEach(v => { %><option <%= form.vehicle_pref === v.name ? 'selected' : '' %>><%= v.name %></option><% }) %></select></div>
+            </div>
+          </fieldset>
+          <div><label for="f-name">Your name *</label><input id="f-name" name="name" required maxlength="100" value="<%= form.name || '' %>" autocomplete="name"></div>
+          <div><label for="f-phone">Mobile / WhatsApp *</label><input id="f-phone" name="phone" required inputmode="tel" maxlength="20" value="<%= form.phone || '' %>" autocomplete="tel"></div>
+          <div class="full"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" maxlength="120" value="<%= form.email || '' %>" autocomplete="email"></div>
+          <div class="full"><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" maxlength="2000" placeholder="Places you'd like to see, luggage, elders or children travelling…"><%= form.message || '' %></textarea></div>
+          <div class="full"><button class="btn btn-forest block" type="submit">Send request <%- icon('arrow') %></button><p class="fine">No advance payment needed to enquire.</p></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="pb"><div class="container">
+  <iframe class="map" title="Map to <%= s.business_name %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=<%= encodeURIComponent(s.map_embed || s.address) %>&z=16&output=embed"></iframe>
+</div></section>
+<%- include('../partials/footer') %>

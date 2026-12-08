@@ -1,0 +1,19 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Our Services', kicker: 'What we do', lead: 'Sightseeing, group tours, college and corporate trips, weddings, vehicle hire and transfers — all from our base in Mysuru.' }) %>
+<section class="section">
+  <div class="container svc-list">
+    <% services.forEach((sv, i) => { %>
+    <article class="svc-row reveal">
+      <span class="si"><%- icon(sv.icon) %></span>
+      <div>
+        <h2><a href="/services/<%= sv.slug %>"><%= sv.title %></a></h2>
+        <p><%= sv.summary %></p>
+        <% if (lines(sv.points).length) { %><ul class="mini-checks"><% lines(sv.points).slice(0, 4).forEach(p => { %><li><%= p %></li><% }) %></ul><% } %>
+      </div>
+      <div class="svc-cta"><% if (sv.starting_price) { %><small>From</small><b><%= sv.starting_price %></b><% } %><a href="/services/<%= sv.slug %>" class="btn btn-sm btn-line">Details</a></div>
+    </article>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

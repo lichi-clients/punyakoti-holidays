@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: v.name, crumbs: [['Our Fleet', '/fleet']], kicker: v.type, lead: v.ideal_for ? 'Ideal for ' + v.ideal_for.charAt(0).toLowerCase() + v.ideal_for.slice(1) + '.' : '' }) %>
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-main">
+      <div class="album">
+        <% images.forEach((im, i) => { %>
+        <a href="<%= im %>" class="<%= i === 0 ? 'big' : '' %><%= isSvg(im) ? ' illus' : '' %>" <%- isSvg(im) ? '' : `data-lightbox="${im}" data-group="v"` %> data-alt="<%= v.name %>"><img src="<%= im %>" alt="<%= v.name %><%= i ? ' — photo ' + (i + 1) : '' %>" <%= i ? 'loading=lazy' : '' %>></a>
+        <% }) %>
+      </div>
+      <div class="facts">
+        <div><%- icon('seat') %><small>Seating</small><b><%= v.seats || '—' %></b></div>
+        <div><%- icon('snow') %><small>AC</small><b><%= v.ac %></b></div>
+        <% if (v.models) { %><div><%- icon('bus') %><small>Model</small><b><%= v.models %></b></div><% } %>
+      </div>
+      <% if (v.description) { %><div class="prose"><% lines(v.description).forEach(p => { %><p><%= p %></p><% }) %></div><% } %>
+      <% if (lines(v.features).length) { %><h2 class="h-sub">Features</h2><ul class="checks"><% lines(v.features).forEach(f => { %><li><%= f %></li><% }) %></ul><% } %>
+    </div>
+    <aside class="side-card">
+      <div class="price"><small>Fare</small><b><%= v.rate_km || 'Call for fare' %></b><span><%= v.rate_day || 'Depends on the trip and number of days' %></span></div>
+      <a href="/book?vehicle=<%= v.slug %>#form" class="btn btn-sun block">Book this vehicle</a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like a fare for the ' + v.name + '.') %>" target="_blank" rel="noopener" class="btn btn-wa block"><%- icon('whatsapp') %> Fare on WhatsApp</a>
+      <a href="tel:<%= tel(s.phone) %>" class="btn btn-line block"><%- icon('phone') %> <%= s.phone %></a>
+      <ul class="mini-checks"><li>Experienced, friendly driver</li><li>Clean, well-kept vehicle</li><li>Local &amp; outstation trips</li></ul>
+    </aside>
+  </div>
+</section>
+<% if (others.length) { %>
+<section class="section tint"><div class="container">
+  <div class="section-head"><div><div class="kicker">Also available</div><h2>More from our fleet</h2></div></div>
+  <div class="vgrid"><% others.forEach(o => { %><%- include('../partials/vehicle-card', { v: o }) %><% }) %></div>
+</div></section>
+<% } %>
+<%- include('../partials/footer') %>

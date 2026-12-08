@@ -1,0 +1,29 @@
+<%- include('_top', { pageTitle: 'Bookings' }) %>
+<div class="topbar"><h1>Bookings &amp; Enquiries</h1><div class="actions"><a class="btn light" href="/admin/bookings.csv">⬇ Export CSV</a><a class="btn" href="/admin/bookings/new">+ New booking</a></div></div>
+<form class="filters" method="get">
+  <select name="when" aria-label="When">
+    <% [['', 'All dates'], ['upcoming', 'Upcoming trips'], ['today', 'Travelling today'], ['past', 'Past trips'], ['enquiry', 'General enquiries']].forEach(([v, l]) => { %><option value="<%= v %>" <%= f.when === v ? 'selected' : '' %>><%= l %></option><% }) %>
+  </select>
+  <select name="status" aria-label="Status"><option value="">All statuses</option><% STATUSES.forEach(st => { %><option value="<%= st %>" <%= f.status === st ? 'selected' : '' %>><%= st[0].toUpperCase() + st.slice(1) %></option><% }) %></select>
+  <input type="search" name="q" value="<%= f.q %>" placeholder="Name, phone, tour, place, driver, vehicle no.">
+  <button class="btn light">Filter</button>
+  <% if (f.when || f.status || f.q) { %><a class="btn light" href="/admin/bookings">Clear</a><% } %>
+</form>
+<% if (rows.length) { %>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>Travel date</th><th>Customer</th><th>Trip</th><th>Pax</th><th>Vehicle</th><th>Driver</th><th>Fare</th><th>Status</th></tr></thead>
+  <tbody><% rows.forEach(b => { %>
+    <tr class="<%= b.travel_date && b.travel_date === t ? 'today' : '' %>">
+      <td><a href="/admin/bookings/<%= b.id %>"><%= b.id %></a></td>
+      <td><% if (b.travel_date) { %><b><%= fmtDate(b.travel_date) %></b><br><small class="muted"><%= fmtTime(b.travel_time) %></small><% } else { %>—<% } %></td>
+      <td><a href="/admin/bookings/<%= b.id %>"><b><%= b.name %></b></a><br><small class="muted"><%= b.phone %></small></td>
+      <td><% if (b.kind === 'enquiry') { %><span class="badge enquiry">Enquiry</span><% } else { %><%= tripLabel(b) %><br><small class="muted"><%= b.trip_type %></small><% } %></td>
+      <td><%= b.passengers || '—' %></td>
+      <td><%= b.vehicle_name || b.vehicle_pref || '—' %><% if (b.vehicle_number) { %><br><small class="muted"><%= b.vehicle_number %></small><% } %></td>
+      <td><%= b.driver_name || '—' %></td>
+      <td><%= b.fare_quoted || '—' %></td>
+      <td><span class="badge <%= b.status %>"><%= b.status %></span></td>
+    </tr>
+  <% }) %></tbody></table></div>
+<% } else { %><div class="card muted">No bookings match.</div><% } %>
+<%- include('_bottom') %>

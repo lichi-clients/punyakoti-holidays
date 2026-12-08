@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' · ' : '' %>Admin · <%= s.business_name %></title>
+<link rel="icon" href="/img/favicon-32.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css"></head>
+<body>
+<div class="mob-top"><b>Punyakoti Admin</b><button onclick="document.querySelector('.side').classList.toggle('open')">Menu</button></div>
+<div class="layout">
+<aside class="side">
+  <div class="brand"><span class="mk"><img src="/img/logo-emblem.png" alt=""></span><div><b>PUNYAKOTI</b><small>Admin Panel</small></div></div>
+  <nav>
+    <a href="/admin" class="<%= path === '/' ? 'active' : '' %>">📊 Dashboard</a>
+    <a href="/admin/bookings" class="<%= path.startsWith('/bookings') && path !== '/bookings/new' ? 'active' : '' %>">🧾 Bookings &amp; Enquiries <% if (newCount) { %><span class="pill"><%= newCount %></span><% } %></a>
+    <a href="/admin/bookings/new" class="<%= path === '/bookings/new' ? 'active' : '' %>">➕ New Booking</a>
+    <div class="sep">Website</div>
+    <% ['tours', 'places', 'vehicles', 'services', 'gallery', 'reviews'].forEach(k => { %>
+      <a href="/admin/<%= k %>" class="<%= path.startsWith('/' + k) ? 'active' : '' %>"><%= resources[k].icon %> <%= resources[k].title %></a>
+    <% }) %>
+    <a href="/admin/settings" class="<%= path.startsWith('/settings') ? 'active' : '' %>">🛠️ Website Content</a>
+    <div class="sep">Account</div>
+    <a href="/admin/password" class="<%= path.startsWith('/password') ? 'active' : '' %>">🔒 Change Password</a>
+    <a href="/" target="_blank">🌐 View Website ↗</a>
+  </nav>
+  <div class="foot">Signed in as <b><%= user.username %></b><br>
+    <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Sign out</button></form></div>
+</aside>
+<main>
+<% if (flash) { %><div class="flash <%= flash.type %>"><%= flash.msg %></div><% } %>

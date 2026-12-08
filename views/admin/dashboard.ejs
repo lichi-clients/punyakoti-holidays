@@ -1,0 +1,41 @@
+<%- include('_top', { pageTitle: 'Dashboard' }) %>
+<div class="topbar"><h1>Welcome back 👋</h1><div class="actions"><a class="btn light" href="/admin/bookings?when=upcoming">Upcoming trips</a><a class="btn" href="/admin/bookings/new">+ New booking</a></div></div>
+<div class="stats">
+  <a class="stat hl" href="/admin/bookings?status=new"><b><%= stats.newReq %></b><span>New requests</span></a>
+  <a class="stat" href="/admin/bookings?when=today&status=confirmed"><b><%= stats.today %></b><span>Trips today</span></a>
+  <a class="stat" href="/admin/bookings?when=upcoming&status=confirmed"><b><%= stats.upcoming %></b><span>Upcoming confirmed trips</span></a>
+  <a class="stat<%= stats.unassigned ? ' alert' : '' %>" href="/admin/bookings?when=upcoming&status=confirmed"><b><%= stats.unassigned %></b><span>Confirmed, driver not assigned</span></a>
+  <a class="stat" href="/admin/bookings"><b><%= stats.month %></b><span>Requests this month</span></a>
+</div>
+<h2>Booking pipeline</h2>
+<div class="pipeline">
+  <% STATUSES.forEach(st => { %><a href="/admin/bookings?status=<%= st %>" class="p-<%= st %>"><b><%= pipeline[st] %></b><span><%= st %></span></a><% }) %>
+</div>
+
+<div class="topbar" style="margin-bottom:12px"><h2 style="margin:0">Upcoming trips</h2><a href="/admin/bookings?when=upcoming&status=confirmed">View all →</a></div>
+<% if (upcoming.length) { %>
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Customer</th><th>Trip</th><th>Vehicle</th><th>Driver</th><th></th></tr></thead>
+  <tbody><% upcoming.forEach(b => { %>
+    <tr><td><b><%= fmtDate(b.travel_date) %></b><br><small class="muted"><%= fmtTime(b.travel_time) %></small></td>
+      <td><a href="/admin/bookings/<%= b.id %>"><b><%= b.name %></b></a><br><small class="muted"><%= b.phone %></small></td>
+      <td><%= tripLabel(b) %></td>
+      <td><%= b.vehicle_name || b.vehicle_pref || '—' %><% if (b.vehicle_number) { %><br><small class="muted"><%= b.vehicle_number %></small><% } %></td>
+      <td><% if (b.driver_name) { %><%= b.driver_name %><% } else { %><span class="badge warn">Not assigned</span><% } %></td>
+      <td><a class="btn sm light" href="/admin/bookings/<%= b.id %>">Open</a></td></tr>
+  <% }) %></tbody></table></div>
+<% } else { %><div class="card muted">No confirmed upcoming trips yet.</div><% } %>
+
+<div class="topbar" style="margin:28px 0 12px"><h2 style="margin:0">Latest requests</h2><a href="/admin/bookings">View all (<%= stats.total %>) →</a></div>
+<% if (recent.length) { %>
+<div class="table-wrap"><table>
+  <thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Trip</th><th>Travel date</th><th>Status</th></tr></thead>
+  <tbody><% recent.forEach(b => { %>
+    <tr><td><%= ist(b.created_at) %></td><td><a href="/admin/bookings/<%= b.id %>"><b><%= b.name %></b></a></td><td><%= b.phone %></td>
+      <td><% if (b.kind === 'enquiry') { %><span class="badge enquiry">Enquiry</span><% } else { %><%= tripLabel(b) %><% } %></td>
+      <td><%= fmtDate(b.travel_date) || '—' %></td>
+      <td><span class="badge <%= b.status %>"><%= b.status %></span></td></tr>
+  <% }) %></tbody></table></div>
+<% } else { %><div class="card muted">No requests yet. They'll appear here when customers use the booking form — or add phone bookings with <a href="/admin/bookings/new">New booking</a>.</div><% } %>
+<div class="card" style="margin-top:24px"><h2>How to handle a booking</h2><p class="muted" style="margin:0">Open the request → call or WhatsApp the customer → enter the fare and mark it <b>Quoted</b> → when they agree, mark it <b>Confirmed</b> and assign the vehicle and driver → send the confirmation to the customer and the trip details to the driver with one tap → mark <b>Completed</b> after the trip.</p></div>
+<%- include('_bottom') %>

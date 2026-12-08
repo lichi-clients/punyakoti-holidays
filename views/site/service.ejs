@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: svc.title, crumbs: [['Services', '/services']], kicker: 'Our services', lead: svc.summary }) %>
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-main">
+      <% if (svc.image) { %><figure class="detail-photo"><img src="<%= svc.image %>" alt="<%= svc.title %>"></figure><% } %>
+      <div class="prose"><% lines(svc.description).forEach(p => { %><p><%= p %></p><% }) %></div>
+      <% if (lines(svc.points).length) { %><h2 class="h-sub">What you get</h2><ul class="checks"><% lines(svc.points).forEach(p => { %><li><%= p %></li><% }) %></ul><% } %>
+      <% if (vehicles.length) { %>
+      <h2 class="h-sub">Vehicles for this service</h2>
+      <div class="veh-pick">
+        <% vehicles.forEach(v => { %><a href="/fleet/<%= v.slug %>" class="vp"><img src="<%= v.image || '/img/vehicles/suv.svg' %>" alt="" loading="lazy" class="<%= isSvg(v.image) ? 'illus' : '' %>"><span><b><%= v.name %></b><small><%= v.seats %></small></span></a><% }) %>
+      </div>
+      <% } %>
+    </div>
+    <aside class="side-card">
+      <div class="price"><small><%= svc.starting_price ? 'Starting from' : 'Fare' %></small><b><%= svc.starting_price || 'Get a quote' %></b><span>Based on your trip, vehicle and dates</span></div>
+      <a href="/book#form" class="btn btn-sun block">Request a quote</a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like to know more about ' + svc.title + '.') %>" target="_blank" rel="noopener" class="btn btn-wa block"><%- icon('whatsapp') %> WhatsApp us</a>
+      <a href="tel:<%= tel(s.phone) %>" class="btn btn-line block"><%- icon('phone') %> <%= s.phone %></a>
+      <% if (others.length) { %><h4>Other services</h4><ul class="side-links"><% others.forEach(o => { %><li><a href="/services/<%= o.slug %>"><%- icon(o.icon) %> <%= o.title %></a></li><% }) %></ul><% } %>
+    </aside>
+  </div>
+</section>
+<%- include('../partials/footer') %>

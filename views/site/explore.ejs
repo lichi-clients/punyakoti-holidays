@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Explore Mysuru', kicker: 'Places to visit', lead: 'The City of Palaces and the places around it — heritage, temples, gardens and wildlife. Here is what we cover on our tours, with honest tips from our drivers.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (cats.length > 1) { %>
+    <div class="filters" role="toolbar" aria-label="Filter places">
+      <button class="fchip on" data-filter="">All places</button>
+      <% cats.forEach(c => { %><button class="fchip" data-filter="<%= c %>"><%= c %></button><% }) %>
+    </div>
+    <% } %>
+    <div class="pgrid-full" data-filter-list>
+      <% places.forEach((p, i) => { %><%- include('../partials/place-card', { p, n: i + 1, full: true }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% if (tours.length) { %>
+<section class="section tint"><div class="container">
+  <div class="section-head"><div><div class="kicker">See them with us</div><h2>Tours that cover these places</h2></div><a href="/tours" class="link">All tours <%- icon('arrow') %></a></div>
+  <div class="tgrid"><% tours.forEach(t => { %><%- include('../partials/tour-card', { t }) %><% }) %></div>
+</div></section>
+<% } %>
+<%- include('../partials/footer') %>

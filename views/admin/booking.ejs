@@ -1,0 +1,53 @@
+<%- include('_top', { pageTitle: 'Booking #' + b.id }) %>
+<div class="topbar"><h1>Booking #<%= b.id %> <span class="badge <%= b.status %> lg"><%= b.status %></span></h1>
+  <div class="actions"><a class="btn light" href="/admin/bookings/<%= b.id %>/edit">✏️ Edit trip details</a><a class="btn light" href="/admin/bookings">← All bookings</a></div></div>
+<% if (b.status === 'confirmed' && b.travel_date >= today && !b.driver_name) { %><div class="warn">⚠️ This trip is confirmed but no driver is assigned yet.</div><% } %>
+<div class="grid2">
+  <div class="card">
+    <h2><%= b.name %> <% if (b.kind === 'enquiry') { %><span class="badge enquiry">Enquiry</span><% } %></h2>
+    <dl class="kv">
+      <dt>Phone</dt><dd><a href="tel:<%= b.phone %>"><%= b.phone %></a></dd>
+      <% if (b.email) { %><dt>Email</dt><dd><a href="mailto:<%= b.email %>"><%= b.email %></a></dd><% } %>
+      <dt>Trip type</dt><dd><%= b.trip_type || '—' %></dd>
+      <% if (b.tour_pref) { %><dt>Tour package</dt><dd><b><%= b.tour_pref %></b></dd><% } %>
+      <dt>Pickup</dt><dd><%= b.pickup || '—' %></dd>
+      <dt>Drop</dt><dd><%= b.drop_loc || '—' %></dd>
+      <dt>Travel date</dt><dd><b><%= fmtDate(b.travel_date) || '—' %></b> <%= fmtTime(b.travel_time) %></dd>
+      <% if (b.return_date) { %><dt>Return date</dt><dd><%= fmtDate(b.return_date) %></dd><% } %>
+      <dt>Passengers</dt><dd><%= b.passengers || '—' %></dd>
+      <dt>Vehicle wanted</dt><dd><%= b.vehicle_pref || 'Not specified' %></dd>
+      <dt>Message</dt><dd><%= b.message || '—' %></dd>
+      <dt>Received</dt><dd><%= ist(b.created_at) %> <small class="muted">via <%= b.source %></small></dd>
+    </dl>
+    <h3 class="sub">Send on WhatsApp</h3>
+    <div class="actions wa-actions">
+      <a class="btn wa" href="<%= wa.reply %>" target="_blank" rel="noopener">💬 Reply to customer</a>
+      <a class="btn wa-light" href="<%= wa.quote %>" target="_blank" rel="noopener" title="Sends trip details and the fare entered below">💰 Send fare quote</a>
+      <a class="btn wa-light" href="<%= wa.confirm %>" target="_blank" rel="noopener" title="Sends booking confirmation with vehicle and driver details">✅ Send confirmation</a>
+      <% if (wa.driver) { %><a class="btn wa-light" href="<%= wa.driver %>" target="_blank" rel="noopener">🚌 Send trip to driver</a><% } %>
+      <a class="btn light" href="tel:<%= b.phone %>">📞 Call</a>
+    </div>
+    <p class="help">Save the fare, vehicle and driver first — the WhatsApp messages use the saved details.</p>
+  </div>
+
+  <form class="card form" method="post" action="/admin/bookings/<%= b.id %>">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h2>Manage booking</h2>
+    <div class="field"><label for="st">Status</label>
+      <div class="status-pick"><% STATUSES.forEach(st => { %><label class="sp-<%= st %>"><input type="radio" name="status" value="<%= st %>" <%= b.status === st ? 'checked' : '' %>><span><%= st %></span></label><% }) %></div></div>
+    <div class="field"><label for="fare">Fare quoted</label><input type="text" id="fare" name="fare_quoted" value="<%= b.fare_quoted %>" placeholder="e.g. ₹6,500 incl. driver bata, tolls &amp; parking extra"></div>
+    <fieldset class="assign"><legend>Assign vehicle &amp; driver</legend>
+      <div class="two">
+        <div class="field"><label for="veh">Vehicle</label>
+          <select id="veh" name="vehicle_id"><option value="">— Select vehicle —</option><% vehicles.forEach(v => { %><option value="<%= v.id %>" <%= b.vehicle_id === v.id ? 'selected' : '' %>><%= v.name %></option><% }) %></select></div>
+        <div class="field"><label for="vno">Vehicle number</label><input type="text" id="vno" name="vehicle_number" value="<%= b.vehicle_number %>" placeholder="e.g. KA 09 AB 8388"></div>
+        <div class="field"><label for="dn">Driver name</label><input type="text" id="dn" name="driver_name" value="<%= b.driver_name %>"></div>
+        <div class="field"><label for="dp">Driver phone</label><input type="text" id="dp" name="driver_phone" value="<%= b.driver_phone %>" inputmode="tel"></div>
+      </div>
+    </fieldset>
+    <div class="field"><label for="nt">Internal notes</label><textarea id="nt" name="notes" placeholder="Advance received, special requests, follow-up…"><%= b.notes %></textarea><div class="help">Only visible to you.</div></div>
+    <div class="actions"><button class="btn">Save booking</button></div>
+  </form>
+</div>
+<form method="post" action="/admin/bookings/<%= b.id %>/delete" data-confirm="Delete this booking permanently?" style="margin-top:20px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger">Delete booking</button></form>
+<%- include('_bottom') %>

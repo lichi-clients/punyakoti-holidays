@@ -1,0 +1,9 @@
+<div class="rev-grid">
+  <% list.forEach(r => { const n = Math.max(1, Math.min(5, r.rating)); %>
+  <figure class="rev reveal">
+    <div class="stars" aria-label="<%= n %> out of 5"><%= '★'.repeat(n) %><span class="off"><%= '★'.repeat(5 - n) %></span></div>
+    <blockquote><%= r.text %></blockquote>
+    <figcaption><span class="av"><%= initial(r.name) %></span><div><b><%= r.name %></b><small>Google review</small></div></figcaption>
+  </figure>
+  <% }) %>
+</div>

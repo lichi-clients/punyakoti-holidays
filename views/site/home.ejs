@@ -1,0 +1,198 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="loc-pill"><%- icon('pin') %> Mysuru, Karnataka</div>
+      <% const ht = s.hero_title.split('.').filter(x => x.trim()); %>
+      <h1><% if (ht.length > 1) { %><%= ht[0].trim() %>.<span class="script"><%= ht.slice(1).join('.').trim() %></span><% } else { %><%= s.hero_title %><% } %></h1>
+      <p class="lead"><%= s.hero_subtitle %></p>
+      <div class="actions">
+        <a href="/tours" class="btn btn-forest">Explore tour packages <%- icon('arrow') %></a>
+        <a href="<%= wa('Hi ' + s.business_name + ', I would like to plan a trip.') %>" target="_blank" rel="noopener" class="btn btn-white"><%- icon('whatsapp') %> WhatsApp us</a>
+      </div>
+      <ul class="hero-points">
+        <li><%- icon('bus') %> Own luxury coach</li>
+        <li><%- icon('users') %> Tempo traveller &amp; cars</li>
+        <li><%- icon('star') %> 5★ Google reviews</li>
+      </ul>
+    </div>
+    <div class="hero-photos" aria-hidden="true">
+      <% if (s.hero_image) { %><figure class="hp1"><img src="<%= s.hero_image %>" alt=""></figure><% } %>
+      <% if (s.hero_image2) { %><figure class="hp2"><img src="<%= s.hero_image2 %>" alt=""></figure><% } %>
+      <% if (s.hero_image3) { %><figure class="hp3"><img src="<%= s.hero_image3 %>" alt=""></figure><% } %>
+      <div class="stamp"><span>Trips from</span><b>MYSURU</b><span>Karnataka</span></div>
+    </div>
+  </div>
+  <svg class="hero-road" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 360 10, 720 100, 1080 40 S 1440 50, 1440 50 V90 H0Z" fill="#fff"/></svg>
+</section>
+
+<section class="planner-wrap">
+  <div class="container">
+    <form class="planner" method="post" action="/book" id="quick">
+      <div class="planner-head"><h2>Plan your trip</h2><p>Tell us the plan — we'll call back with the right vehicle and a clear fare.</p></div>
+      <input type="hidden" name="kind" value="booking">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="pgrid">
+        <div class="wide"><label for="q-tour">Where to?</label>
+          <select id="q-tour" name="tour_pref"><option value="">Custom trip</option><% allTours.forEach(t => { %><option><%= t.title %></option><% }) %></select></div>
+        <div><label for="q-date">Travel date *</label><input id="q-date" name="travel_date" type="date" required min="<%= today %>"></div>
+        <div><label for="q-pax">Travellers</label><input id="q-pax" name="passengers" type="number" min="1" max="999" inputmode="numeric" placeholder="e.g. 12"></div>
+        <div><label for="q-name">Your name *</label><input id="q-name" name="name" required maxlength="100" autocomplete="name"></div>
+        <div><label for="q-phone">Mobile *</label><input id="q-phone" name="phone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="10-digit number"></div>
+        <div class="go"><button class="btn btn-sun block" type="submit">Get my quote</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section why">
+  <div class="container why-grid">
+    <div class="reveal"><span class="wi"><%- icon('bus') %></span><b>Our own fleet</b><small>Luxury coach, tempo traveller and cars — all run by our team.</small></div>
+    <div class="reveal"><span class="wi"><%- icon('compass') %></span><b>Mysuru experts</b><small>Local drivers who know the best order, timings and food stops.</small></div>
+    <div class="reveal"><span class="wi"><%- icon('shield') %></span><b>Clean &amp; comfortable</b><small>Neat, well-kept vehicles and cooperative, professional drivers.</small></div>
+    <div class="reveal"><span class="wi"><%- icon('tag') %></span><b>Clear fares</b><small>A quote before you travel — no surprises on the day.</small></div>
+  </div>
+</section>
+
+<% if (tours.length) { %>
+<section class="section pt0" id="tours">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Tour packages</div><h2>Popular trips from Mysuru</h2></div>
+      <a href="/tours" class="link">See all tours <%- icon('arrow') %></a>
+    </div>
+    <div class="tgrid"><% tours.forEach(t => { %><%- include('../partials/tour-card', { t }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (places.length) { %>
+<section class="section explore-band">
+  <div class="container explore-grid">
+    <div class="explore-intro reveal">
+      <div class="kicker">Explore Mysuru</div>
+      <h2>The City of Palaces, <span class="script">our home</span></h2>
+      <p>Royal palaces, hilltop temples, gardens, bird sanctuaries and ancient Hoysala carvings — Mysuru has more to see than most people fit into one trip. We know when to go, where to start and how to see it all without rushing.</p>
+      <a href="/explore-mysuru" class="btn btn-forest">Places to visit <%- icon('arrow') %></a>
+    </div>
+    <div class="pgrid-mini">
+      <% places.forEach((p, i) => { %><%- include('../partials/place-card', { p, n: i + 1, full: false }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (vehicles.length) { %>
+<section class="section" id="fleet">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Our fleet</div><h2>A vehicle for every group size</h2></div>
+      <a href="/fleet" class="link">View the fleet <%- icon('arrow') %></a>
+    </div>
+    <div class="vgrid"><% vehicles.forEach(v => { %><%- include('../partials/vehicle-card', { v }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section forest" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker light">What we do</div><h2>Travel services</h2></div>
+      <p>From a quick station pickup to a 50-person college tour — one team, one call.</p>
+    </div>
+    <div class="svc-grid">
+      <% services.forEach(sv => { %>
+      <a class="svc reveal" href="/services/<%= sv.slug %>">
+        <span class="si"><%- icon(sv.icon) %></span>
+        <h3><%= sv.title %></h3>
+        <p><%= sv.summary %></p>
+        <span class="more">Learn more →</span>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (gallery.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Gallery</div><h2>Moments from our trips</h2></div>
+      <a href="/gallery" class="link">Open gallery <%- icon('arrow') %></a>
+    </div>
+    <div class="mosaic">
+      <% gallery.forEach((g, i) => { %>
+      <a href="<%= g.image %>" class="m<%= i + 1 %> reveal" data-lightbox="<%= g.image %>" data-group="home" data-alt="<%= g.caption %>"><img src="<%= g.image %>" alt="<%= g.caption || 'Punyakoti Holidays trip photo' %>" loading="lazy"><% if (g.caption) { %><span><%= g.caption %></span><% } %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section sky">
+  <div class="container">
+    <div class="section-head center reveal"><div><div class="kicker">How it works</div><h2>Your trip in four easy steps</h2></div></div>
+    <ol class="journey">
+      <li class="reveal"><span class="jn">1</span><h3>Share your plan</h3><p>Call, WhatsApp or send the form with your dates, group size and places.</p></li>
+      <li class="reveal"><span class="jn">2</span><h3>Get a clear quote</h3><p>We suggest the right vehicle and route, and share the fare up front.</p></li>
+      <li class="reveal"><span class="jn">3</span><h3>Confirm</h3><p>We send your vehicle number and driver details on WhatsApp.</p></li>
+      <li class="reveal"><span class="jn">4</span><h3>Enjoy Mysuru</h3><p>Your driver arrives on time. Sit back and travel beyond boundaries.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="about-photos reveal">
+      <figure class="a1"><img src="/media/photos/group-bus.jpg" alt="A group of travellers with the Punyakoti coach" loading="lazy"></figure>
+      <figure class="a2"><img src="/media/photos/bus-night.jpg" alt="Punyakoti luxury coach lit up at night" loading="lazy"></figure>
+    </div>
+    <div class="reveal">
+      <div class="kicker">About us</div>
+      <h2><%= s.about_title %></h2>
+      <p class="lead"><%= lines(s.about_text)[0] %></p>
+      <ul class="checks">
+        <li>Own Punyakoti coach &amp; tempo traveller</li><li>Experienced, friendly drivers</li>
+        <li>Clean, well-kept vehicles</li><li>Mysuru sightseeing specialists</li>
+        <li>Groups, families &amp; colleges</li><li>Clear fares, quick replies</li>
+      </ul>
+      <div class="actions"><a href="/about" class="btn btn-line">Our story</a><a href="<%= mapsUrl %>" target="_blank" rel="noopener" class="btn btn-text"><%- icon('pin') %> Find our office</a></div>
+    </div>
+  </div>
+</section>
+
+<% if (reviews.length) { %>
+<section class="section tint" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><div class="kicker">Reviews</div><h2>Loved by our travellers</h2></div>
+      <% if (s.google_rating) { %><div class="gscore"><b><%= s.google_rating %></b><span class="stars">★★★★★</span><small><%= s.google_reviews ? s.google_reviews + ' Google reviews' : 'Google rating' %></small></div><% } else { %><a href="<%= mapsUrl %>" target="_blank" rel="noopener" class="link">Read on Google <%- icon('arrow') %></a><% } %>
+    </div>
+    <%- include('../partials/reviews', { list: reviews.slice(0, 4) }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="cta-band">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="container cta-inner">
+    <div><h2>Ready to explore Mysuru?</h2><p>Share your dates and group size — we'll reply with a plan and a fare.</p></div>
+    <div class="actions">
+      <a href="tel:<%= tel(s.phone) %>" class="btn btn-forest"><%- icon('phone') %> <%= s.phone %></a>
+      <a href="<%= wa('Hi ' + s.business_name + ', I would like to plan a trip.') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'TravelAgency', name: s.business_name, description: s.hero_subtitle, slogan: s.slogan,
+  address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: 'Mysuru', addressRegion: 'Karnataka', postalCode: '570034', addressCountry: 'IN' },
+  geo: { '@type': 'GeoCoordinates', latitude: 12.2694586, longitude: 76.6295767 },
+  telephone: s.phone, image: s.hero_image, logo: '/img/favicon.png', hasMap: s.map_link, areaServed: 'Mysuru, Karnataka',
+  ...(s.google_rating ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: s.google_rating, reviewCount: s.google_reviews || undefined } } : {}),
+  sameAs: [s.instagram, s.facebook, s.youtube].filter(Boolean),
+}).replace(/</g, '\\u003c') %></script>
+<%- include('../partials/footer') %>

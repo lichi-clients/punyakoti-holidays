@@ -1,0 +1,25 @@
+<% if (s.announcement) { %><div class="announce"><span><%- icon('compass') %> <%= s.announcement %></span> <a href="<%= wa('Hi ' + s.business_name + ', I would like a fare quote for a trip.') %>" target="_blank" rel="noopener">WhatsApp us →</a></div><% } %>
+<header class="site-header">
+  <div class="container nav">
+    <%- include('brand') %>
+    <ul class="menu" id="menu">
+      <li><a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a></li>
+      <li class="has-drop"><a href="/tours" class="<%= path.startsWith('/tours') ? 'active' : '' %>">Tour Packages</a>
+        <ul class="drop"><% navTours.forEach(n => { %><li><a href="/tours/<%= n.slug %>"><%= n.title %></a></li><% }) %><li><a href="/tours" class="all">All tours →</a></li></ul></li>
+      <li><a href="/explore-mysuru" class="<%= path === '/explore-mysuru' ? 'active' : '' %>">Explore Mysuru</a></li>
+      <li><a href="/fleet" class="<%= path.startsWith('/fleet') ? 'active' : '' %>">Our Fleet</a></li>
+      <li class="has-drop"><a href="/services" class="<%= path.startsWith('/services') ? 'active' : '' %>">Services</a>
+        <ul class="drop"><% navServices.forEach(n => { %><li><a href="/services/<%= n.slug %>"><%= n.title %></a></li><% }) %></ul></li>
+      <li><a href="/gallery" class="<%= path === '/gallery' ? 'active' : '' %>">Gallery</a></li>
+      <li><a href="/about" class="<%= path === '/about' ? 'active' : '' %>">About</a></li>
+      <li class="menu-mob"><a href="/book?kind=enquiry#form">Contact</a></li>
+      <li class="menu-extra"><a href="tel:<%= tel(s.phone) %>"><%- icon('phone') %> <%= s.phone %></a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:<%= tel(s.phone) %>" class="call-link" aria-label="Call <%= s.phone %>"><span class="ci"><%- icon('phone') %></span><span class="ct"><small>Call us</small><%= s.phone %></span></a>
+      <a href="/book#form" class="btn btn-sun">Plan my trip</a>
+      <button class="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">

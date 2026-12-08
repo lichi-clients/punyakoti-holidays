@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { heading: 'Our Fleet', kicker: 'Coach · Tempo traveller · Cars', lead: 'Our own Punyakoti vehicles, driven by our own experienced drivers — from a car for two to a luxury coach for the whole group.' }) %>
+<section class="section">
+  <div class="container">
+    <% if (types.length > 1) { %>
+    <div class="filters" role="toolbar" aria-label="Filter vehicles">
+      <button class="fchip<%= !current ? ' on' : '' %>" data-filter="">All vehicles</button>
+      <% types.forEach(t => { %><button class="fchip<%= current === t ? ' on' : '' %>" data-filter="<%= t %>"><%= t %></button><% }) %>
+    </div>
+    <% } %>
+    <div class="vgrid" data-filter-list>
+      <% vehicles.forEach(v => { %><div data-cat="<%= v.type %>" class="fwrap"><%- include('../partials/vehicle-card', { v }) %></div><% }) %>
+    </div>
+    <div class="custom-trip reveal">
+      <span class="ci"><%- icon('users') %></span>
+      <div><h3>Not sure which vehicle you need?</h3><p>Tell us how many people are travelling and how much luggage you have — we'll suggest the best fit.</p></div>
+      <a href="<%= wa('Hi ' + s.business_name + ', which vehicle would suit our group?') %>" target="_blank" rel="noopener" class="btn btn-wa"><%- icon('whatsapp') %> Ask us</a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>

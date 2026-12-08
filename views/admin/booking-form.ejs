@@ -1,0 +1,28 @@
+<%- include('_top', { pageTitle: typeof id !== 'undefined' ? 'Edit booking #' + id : 'New booking' }) %>
+<% const editing = typeof id !== 'undefined'; %>
+<div class="topbar"><h1><%= editing ? 'Edit trip details — #' + id : 'New booking' %></h1><a class="btn light" href="<%= editing ? '/admin/bookings/' + id : '/admin/bookings' %>">← Back</a></div>
+<% if (!editing) { %><p class="muted" style="margin-top:-12px">Record a booking that came by phone, WhatsApp or walk-in. You can set the fare, vehicle and driver on the next screen.</p><% } %>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="<%= editing ? '/admin/bookings/' + id + '/edit' : '/admin/bookings/new' %>" class="card form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="field"><label>Type</label><div class="status-pick">
+    <label><input type="radio" name="kind" value="booking" <%= form.kind !== 'enquiry' ? 'checked' : '' %>><span>Trip booking</span></label>
+    <label><input type="radio" name="kind" value="enquiry" <%= form.kind === 'enquiry' ? 'checked' : '' %>><span>General enquiry</span></label></div></div>
+  <div class="two">
+    <div class="field"><label for="n">Customer name *</label><input type="text" id="n" name="name" value="<%= form.name || '' %>" required></div>
+    <div class="field"><label for="p">Phone *</label><input type="text" id="p" name="phone" value="<%= form.phone || '' %>" inputmode="tel" required></div>
+    <div class="field"><label for="tt">Trip type</label><select id="tt" name="trip_type"><option value="">— Select —</option><% TRIP_TYPES.forEach(t => { %><option <%= form.trip_type === t ? 'selected' : '' %>><%= t %></option><% }) %></select></div>
+    <div class="field"><label for="tp">Tour package</label><select id="tp" name="tour_pref"><option value="">— None / custom —</option><% tours.forEach(t => { %><option <%= form.tour_pref === t.title ? 'selected' : '' %>><%= t.title %></option><% }) %><% if (form.tour_pref && !tours.some(t => t.title === form.tour_pref)) { %><option selected><%= form.tour_pref %></option><% } %></select></div>
+    <div class="field"><label for="px">Passengers</label><input type="number" id="px" name="passengers" min="1" value="<%= form.passengers || '' %>"></div>
+    <div class="field"><label for="pk">Pickup point</label><input type="text" id="pk" name="pickup" value="<%= form.pickup || '' %>"></div>
+    <div class="field"><label for="dr">Destination</label><input type="text" id="dr" name="drop_loc" value="<%= form.drop_loc || '' %>"></div>
+    <div class="field"><label for="dt">Travel date *</label><input type="date" id="dt" name="travel_date" value="<%= form.travel_date || '' %>"></div>
+    <div class="field"><label for="tm">Pickup time</label><input type="time" id="tm" name="travel_time" value="<%= form.travel_time || '' %>"></div>
+    <div class="field"><label for="rt">Return / last day</label><input type="date" id="rt" name="return_date" value="<%= form.return_date || '' %>"></div>
+    <div class="field"><label for="vp">Vehicle wanted</label><select id="vp" name="vehicle_pref"><option value="">— Not specified —</option><% vehicles.forEach(v => { %><option <%= form.vehicle_pref === v.name ? 'selected' : '' %>><%= v.name %></option><% }) %></select></div>
+    <div class="field"><label for="em">Email</label><input type="text" id="em" name="email" value="<%= form.email || '' %>"></div>
+  </div>
+  <div class="field"><label for="ms">Message / requirements</label><textarea id="ms" name="message"><%= form.message || '' %></textarea></div>
+  <div class="actions"><button class="btn"><%= editing ? 'Save trip details' : 'Create booking' %></button></div>
+</form>
+<%- include('_bottom') %>
