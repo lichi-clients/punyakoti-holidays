@@ -4,7 +4,9 @@
 
   // mobile menu
   const burger = $('.burger'), menu = $('.menu');
+  const header = $('.site-header');
   const setMenu = (open) => {
+    if (open && header) menu.style.top = Math.max(0, header.getBoundingClientRect().bottom) + 'px';
     menu.classList.toggle('open', open);
     document.body.classList.toggle('menu-open', open);
     document.body.style.overflow = open ? 'hidden' : '';

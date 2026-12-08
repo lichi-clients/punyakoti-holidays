@@ -47,7 +47,7 @@ svg { width: 1.1em; height: 1.1em; flex: none; vertical-align: -.15em; }
 .announce { background: var(--forest); color: #d7ece6; text-align: center; font-size: .86rem; padding: 8px 16px; }
 .announce span { display: inline-flex; align-items: center; gap: 6px; }
 .announce a { color: var(--sun); font-weight: 600; margin-left: 6px; }
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; gap: 20px; height: 76px; }
 .brand { display: flex; align-items: center; gap: 10px; flex: none; }
 .brand img { height: 46px; width: auto; }
